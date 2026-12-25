@@ -1,24 +1,24 @@
 "use client";
 
 const FIELDS = [
-  { key: "reviewsCount", label: "Text reviews", mode: "numeric", placeholder: "0" },
+  { key: "reviewsCount", label: "Text reviews", mode: "numeric" },
   { key: "ratingsCount", label: "Star ratings", mode: "numeric" },
   { key: "averageRating", label: "Average rating", mode: "decimal" },
   { key: "authorTotalRatings", label: "Author's total ratings", mode: "numeric" },
 ];
 
-export default function InputEditor({ book, edits, onEdit, onReset }) {
+export default function InputEditor({ base, edits, onEdit, onReset }) {
   const edited = Object.keys(edits).length > 0;
   return (
-    <section aria-label="Adjust the inputs" className="glass rounded-2xl p-5">
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-        <div className="max-w-2xl">
-          <h3 className="font-semibold">Adjust the inputs</h3>
-          <p className="mt-1 text-sm leading-relaxed text-soft">
-            Open Library and Google Books don&apos;t publish how many text reviews a book has. Until you add that number,
-            engagement counts as 0. Take all four figures from the same site for a fair score.
-          </p>
-        </div>
+    <details open={edited || undefined} className="glass group rounded-2xl p-5">
+      <summary className="flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-4 gap-y-1 [&::-webkit-details-marker]:hidden">
+        <span className="font-semibold">Adjust the inputs</span>
+        <span className="text-sm font-semibold text-lamp group-open:hidden">{edited ? "Edited" : "Try other numbers"}</span>
+      </summary>
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <p className="max-w-xl text-sm leading-relaxed text-soft">
+          Type any figure to see how the score moves. Take all four from the same site for a fair score.
+        </p>
         <button
           type="button"
           onClick={onReset}
@@ -35,8 +35,8 @@ export default function InputEditor({ book, edits, onEdit, onReset }) {
             <input
               id={f.key}
               inputMode={f.mode}
-              placeholder={f.placeholder}
-              value={edits[f.key] ?? (f.key === "reviewsCount" ? "" : String(book[f.key]))}
+              placeholder="0"
+              value={edits[f.key] ?? (base[f.key] ? String(base[f.key]) : "")}
               onChange={(e) => {
                 const clean = e.target.value.replace(f.mode === "decimal" ? /[^\d.]/g : /\D/g, "");
                 onEdit(f.key, clean.slice(0, 10));
@@ -46,6 +46,6 @@ export default function InputEditor({ book, edits, onEdit, onReset }) {
           </label>
         ))}
       </div>
-    </section>
+    </details>
   );
 }

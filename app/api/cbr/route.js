@@ -6,6 +6,9 @@ export const maxDuration = 30;
 
 // GET /api/cbr?q=dune          best match
 // GET /api/cbr?q=dune&id=OL1W  a specific result from that search
+// GET /api/cbr?q=dune&id=gr-1  a specific book from the Goodreads dataset
+//
+// "rating" uses the Goodreads figures when there are any, because only they include reviews.
 export async function GET(request) {
   const params = request.nextUrl.searchParams;
   const q = (params.get("q") ?? "").trim().slice(0, 200);
@@ -21,7 +24,7 @@ export async function GET(request) {
         { status: 404 }
       );
     }
-    return NextResponse.json({ ...result, rating: calculateCBR(result.book) });
+    return NextResponse.json({ ...result, rating: calculateCBR(result.book.goodreads ?? result.book) });
   } catch (e) {
     console.error("[CBR]", e);
     return NextResponse.json(

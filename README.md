@@ -33,12 +33,17 @@ Then copy in the files below.
 |---|---|
 | `lib/fetchBooks.js` | Searches both APIs, merges ratings, fills missing values with 0 |
 | `lib/calculateCBR.js` | The Q, E, A and CBR formulas |
+| `lib/goodreads.js`, `lib/data/goodreads.json` | Goodreads figures for 10,000 books, suggestions, rankings |
+| `lib/parseGoodreads.js` | Reads the numbers from text pasted from a Goodreads page |
+| `lib/storage.js`, `lib/text.js` | Saved shelf and pasted figures; title matching |
 | `app/api/cbr/route.js` | `GET /api/cbr?q=dune` |
+| `app/api/suggest/route.js` | `GET /api/suggest?q=dun` |
 | `components/CBRDashboard.js` | Page state, loading, errors, layout |
 | `components/` (others) | Search bar, book card, score dial, metric cards, input editor |
 
 ## Where the numbers come from
 
-- **Ratings (v, R):** Open Library plus Google Books, averaged by number of ratings. For Google, only the most-rated edition is used, so shared ratings are not counted twice.
-- **Text reviews (r):** neither API publishes this. It defaults to 0 until someone types it in, which caps the score at 75.
-- **Author total (A_total):** the author's 100 most-shelved Open Library works plus up to 40 Google Books results. If both lookups fail it is estimated as 5 times this book's ratings, and labelled as an estimate.
+- **Goodreads (used first):** ratings, average, text reviews and author totals for 10,000 popular books, from the open [goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k) dataset (2017, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), trimmed to the columns used here. `goodreads.json` stays under that licence, so keep the credit in the page footer.
+- **Books outside that list:** the reader opens Goodreads, copies the ratings line and pastes it in. It is saved in their browser. The app never contacts goodreads.com, which has no public API and forbids scraping.
+- **Open Library plus Google Books:** the alternative source, averaged by number of ratings. For Google, only the most-rated edition is used. Neither publishes a text review count, so without Goodreads figures r is 0 and the score is capped at 75.
+- **Author total without Goodreads:** the author's 100 most-shelved Open Library works plus up to 40 Google Books results. If both lookups fail it is estimated as 5 times this book's ratings, and labelled as an estimate.

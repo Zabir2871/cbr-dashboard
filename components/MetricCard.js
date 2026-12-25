@@ -10,13 +10,15 @@ export default function MetricCard({ name, explanation, score, points, max }) {
   const data = [{ name, earned: points, unused: Math.max(0, max - points), beyond: 100 - max }];
 
   return (
-    <section className="glass flex flex-col rounded-2xl p-5">
-      <h3 className="font-semibold">{name}</h3>
-      <p className="mt-2 text-4xl font-bold">
-        {score.toFixed(2)}
-        <span className="ml-1.5 text-base font-normal text-soft">of 5</span>
-      </p>
-      <p className="mt-2 mb-4 text-sm leading-relaxed text-soft">{explanation}</p>
+    <section className="glass flex flex-col rounded-2xl p-4 sm:p-5">
+      <div className="flex items-baseline justify-between gap-3 md:block">
+        <h3 className="font-semibold">{name}</h3>
+        <p className="text-3xl font-bold whitespace-nowrap md:mt-2 md:text-4xl">
+          {score.toFixed(2)}
+          <span className="ml-1.5 text-base font-normal text-soft">of 5</span>
+        </p>
+      </div>
+      <p className="mt-1 mb-3 text-sm leading-relaxed text-soft md:mt-2 md:mb-4">{explanation}</p>
 
       <div className="mt-auto">
         <div aria-hidden className="h-3">
